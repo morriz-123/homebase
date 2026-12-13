@@ -286,18 +286,25 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- Install as an app ----------
+// The button always shows in a normal tab. If Chrome offers a one-click
+// install, use it; otherwise show a short guide to Chrome's menu.
 let installEvent = null;
+const isInstalled = () =>
+  matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches;
+$('installBtn').hidden = isInstalled();
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   installEvent = e;
-  $('installBtn').hidden = false;
 });
 $('installBtn').addEventListener('click', async () => {
-  if (!installEvent) return;
-  installEvent.prompt();
-  await installEvent.userChoice;
-  installEvent = null;
-  $('installBtn').hidden = true;
+  if (installEvent) {
+    installEvent.prompt();
+    const { outcome } = await installEvent.userChoice;
+    installEvent = null;
+    if (outcome === 'accepted') $('installBtn').hidden = true;
+  } else {
+    $('installDialog').showModal();
+  }
 });
 window.addEventListener('appinstalled', () => { $('installBtn').hidden = true; });
 

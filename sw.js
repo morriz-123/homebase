@@ -1,6 +1,6 @@
 // Keeps the app working offline. Change VERSION whenever you update the files,
 // so Chromebooks that already installed the app pick up the new version.
-const VERSION = 'homebase-v1';
+const VERSION = 'homebase-v2';
 const FILES = [
   './',
   'index.html',
@@ -24,11 +24,20 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Serve the app's own files from the cache; only handle requests to this site.
+// Online: get the newest file and save a copy. Offline: use the saved copy.
+// Only handles requests to this site.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request))
+    fetch(e.request)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

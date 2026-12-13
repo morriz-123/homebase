@@ -140,6 +140,24 @@ legend { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 .danger { border: 0; background: transparent; color: #f87171; padding: 9px 10px; border-radius: 10px; }
 .danger:hover { background: color-mix(in srgb, #f87171 14%, transparent); }
 
+.install-intro { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.mock { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+.mock-bar { position: relative; display: flex; align-items: center; gap: 8px; }
+.mock-url { flex: 1; background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+.mock-dots {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font-size: 20px; font-weight: 700; background: var(--accent); color: #fff;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.mock-arrow { position: absolute; right: 0; top: 38px; font-size: 12px; font-weight: 600; color: var(--accent); }
+.mock-arrow::before { content: "↑ "; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 30%, transparent); } }
+.steps { margin: 26px 0 14px; padding-left: 22px; line-height: 1.55; font-size: 15px; }
+.steps li + li { margin-top: 8px; }
+details { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+details summary { cursor: pointer; color: var(--text); }
+details p { margin: 8px 0 0; line-height: 1.5; }
+
 @media (max-width: 520px) {
   .search select { max-width: 92px; }
   .dial { grid-template-columns: repeat(3, 1fr); }
