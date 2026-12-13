@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homebase</title>
+  <meta name="description" content="A personal start page for browsing.">
+  <meta name="theme-color" content="#17151f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="28" height="28">
+      <span id="appName">Homebase</span>
+    </div>
+    <div class="actions">
+      <button id="installBtn" class="pill" hidden>Install app</button>
+      <button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.3 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div id="time" class="time"></div>
+      <div id="greeting" class="greeting"></div>
+    </div>
+
+    <form id="searchForm" class="search" autocomplete="off" role="search">
+      <select id="engine" aria-label="Search engine"></select>
+      <input id="q" type="text" placeholder="Search or type a web address" aria-label="Search or type a web address" autofocus>
+      <button type="submit" class="go" aria-label="Go">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+      </button>
+    </form>
+    <p class="hint">Everything opens in a normal Chrome tab.</p>
+
+    <section>
+      <div class="section-head">
+        <h2>Speed dial</h2>
+        <button id="addSite" class="ghost">+ Add site</button>
+      </div>
+      <div id="dial" class="dial"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Recent</h2>
+        <button id="clearHistory" class="ghost">Clear</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+
+  <dialog id="siteDialog">
+    <form method="dialog" id="siteForm">
+      <h3 id="siteDialogTitle">Add site</h3>
+      <label>Name<input id="siteName" required maxlength="30" placeholder="Classroom"></label>
+      <label>Web address<input id="siteUrl" required placeholder="classroom.google.com"></label>
+      <div class="dialog-actions">
+        <button type="button" id="deleteSite" class="danger" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <h3>Settings</h3>
+      <label>App name<input id="setAppName" maxlength="24"></label>
+      <label>Your name (for the greeting)<input id="setUserName" maxlength="24" placeholder="Optional"></label>
+      <label>Theme
+        <select id="setTheme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="auto">Match device</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Accent color</legend>
+        <div id="accentPicker" class="swatches"></div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="setHistory"> Keep a list of recent sites</label>
+      <div class="dialog-actions">
+        <button type="button" id="resetAll" class="danger">Reset everything</button>
+        <span class="spacer"></span>
+        <button type="submit" class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
